@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIVED | Shipper Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --hived-yellow: #FFBE37;
+    --hived-dark: #0F1D21;
+    --hived-blue: #BCDEEF;
+    --hived-dark-80: rgba(15,29,33,0.08);
+    --hived-dark-20: rgba(15,29,33,0.2);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f4f0;
+    color: var(--hived-dark);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--hived-dark);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  header img {
+    height: 28px;
+    width: auto;
+  }
+
+  .header-badge {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .hero {
+    background: var(--hived-yellow);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(15,29,33,0.06);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(15,29,33,0.5);
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--hived-dark);
+    margin-bottom: 16px;
+    max-width: 640px;
+  }
+
+  .hero h1 span {
+    display: inline-block;
+    background: var(--hived-dark);
+    color: var(--hived-yellow);
+    padding: 0 10px 2px;
+    border-radius: 4px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(15,29,33,0.7);
+    max-width: 560px;
+  }
+
+  .progress-bar {
+    background: var(--hived-dark);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    transition: background 0.3s;
+  }
+
+  .dot.done {
+    background: var(--hived-yellow);
+  }
+
+  .progress-count {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    white-space: nowrap;
+  }
+
+  .progress-count span {
+    color: var(--hived-yellow);
+    font-weight: 600;
+  }
+
+  main {
+    padding: 40px 48px 80px;
+    max-width: 1100px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(15,29,33,0.4);
+    margin-bottom: 20px;
+  }
+
+  .forms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .form-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid rgba(15,29,33,0.08);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    transition: border-color 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-card:hover {
+    border-color: var(--hived-yellow);
+    transform: translateY(-2px);
+  }
+
+  .form-card.done {
+    border-color: rgba(15,29,33,0.12);
+    background: #fafaf8;
+  }
+
+  .form-card.done::after {
+    content: '✓';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 24px;
+    height: 24px;
+    background: var(--hived-dark);
+    color: var(--hived-yellow);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 24px;
+    text-align: center;
+  }
+
+  .card-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(15,29,33,0.25);
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--hived-dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: rgba(15,29,33,0.55);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 20px;
+  }
+
+  .team-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    background: rgba(188,222,239,0.35);
+    color: rgba(15,29,33,0.6);
+  }
+
+  .team-tag.tba {
+    background: rgba(15,29,33,0.05);
+    color: rgba(15,29,33,0.35);
+  }
+
+  .open-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--hived-dark);
+    color: var(--hived-yellow);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+    width: 100%;
+  }
+
+  .open-btn:hover {
+    background: #1a2f35;
+    transform: translateY(-1px);
+  }
+
+  .open-btn svg {
+    flex-shrink: 0;
+  }
+
+  .form-card.done .open-btn {
+    background: rgba(15,29,33,0.07);
+    color: rgba(15,29,33,0.45);
+  }
+
+  .info-box {
+    background: var(--hived-blue);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--hived-dark);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .info-icon svg { display: block; }
+
+  .info-box h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hived-dark);
+    margin-bottom: 4px;
+  }
+
+  .info-box p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(15,29,33,0.65);
+  }
+
+  footer {
+    border-top: 1px solid rgba(15,29,33,0.08);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(15,29,33,0.35);
+  }
+
+  footer a {
+    font-size: 12px;
+    color: rgba(15,29,33,0.45);
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 680px) {
+    header, .hero, .progress-bar, main, footer { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 26px; }
+    .forms-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg height="22" viewBox="0 0 800 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HIVED">
+    <path d="M31.9781 159.781H0V0H31.9781V63.9563H95.8251V0H127.803V159.781H95.8251V95.9344H31.9781V159.781Z" fill="white"/>
+    <path d="M238.929 73.683L200.394 95.9344V0H238.929V73.683Z" fill="white"/>
+    <path d="M238.929 159.781H200.394V137.552L238.929 115.3V159.781Z" fill="white"/>
+    <path d="M433.53 0L381.071 159.781H349.093L296.831 0H333.158L365.027 106.623L396.983 0H433.53Z" fill="white"/>
+    <path d="M603.956 159.781H494.426V0H603.956V31.9781H526.404V63.9563H578.863V95.9344H526.404V127.803H603.956V159.781Z" fill="white"/>
+    <path d="M800 79.8908C800.049 94.0578 796.274 107.975 789.071 120.175C785.599 126.058 781.407 131.485 776.59 136.328C769.197 143.782 760.398 149.694 750.702 153.72C741.006 157.746 730.607 159.807 720.109 159.781H672.021V7.33943e-05H720.109C730.606 -0.0141915 741.001 2.05106 750.696 6.07657C760.39 10.1021 769.191 16.0081 776.59 23.4536C781.412 28.3004 785.605 33.7347 789.071 39.6285C792.596 45.5894 795.315 51.9912 797.158 58.6667C799.06 65.5804 800.016 72.7202 800 79.8908ZM768.021 79.8908C768.067 73.4994 766.794 67.1674 764.284 61.2897C759.418 49.8031 750.28 40.6566 738.797 35.7815C732.906 33.2352 726.549 31.9401 720.131 31.9782H704.196V127.803H720.131C726.543 127.842 732.895 126.57 738.797 124.066C750.309 119.226 759.466 110.069 764.306 98.5574C766.804 92.6538 768.069 86.3013 768.021 79.8908V79.8908Z" fill="white"/>
+  </svg>
+  <span class="header-badge">Shipper Onboarding</span>
+</header>
+
+<div class="hero">
+  <p class="hero-label">Welcome to HIVED</p>
+  <h1>Getting <span id="company-name-hero">your company</span> ready to ship.</h1>
+  <p>Complete the forms below to get set up with HIVED. You can save your progress and return to any form at any time — no need to finish everything in one go.</p>
+</div>
+
+<div class="progress-bar">
+  <span class="progress-label">Your progress</span>
+  <div class="progress-dots" id="progress-dots"></div>
+  <span class="progress-count"><span id="done-count">0</span> of 7 complete</span>
+</div>
+
+<main>
+  <p class="section-label">Forms to complete</p>
+
+  <div class="forms-grid" id="forms-grid"></div>
+
+  <div class="info-box">
+    <div class="info-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFBE37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
+    <div>
+      <h3>Need help with any of these forms?</h3>
+      <p>Reach out to your HIVED contact if you have any questions or need clarification on what information is required. All data is stored securely and shared only with the relevant HIVED teams.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© HIVED <span id="year"></span></p>
+  <a href="mailto:support@hived.space">support@hived.space</a>
+</footer>
+
+<script>
+const forms = [
+  {
+    id: 'finance',
+    title: 'Finance Onboarding',
+    desc: 'Billing details, invoicing preferences, and financial contact information.',
+    url: 'https://form.fillout.com/t/riVHrancy7us',
+    team: 'TBC'
+  },
+  {
+    id: 'tech',
+    title: 'Tech Questionnaire',
+    desc: 'Technical integration requirements, API preferences, and system details.',
+    url: 'https://form.fillout.com/t/jFEUVg5jasus',
+    team: 'TBC'
+  },
+  {
+    id: 'ops',
+    title: 'Operational Details',
+    desc: 'Day-to-day operational setup, collection schedules, and handling requirements.',
+    url: 'https://form.fillout.com/t/kac9kkUvfJus',
+    team: 'TBC'
+  },
+  {
+    id: 'protocol',
+    title: 'Protocol Questionnaire',
+    desc: 'Delivery protocols, escalation procedures, and service level preferences.',
+    url: 'https://form.fillout.com/t/8gNiD8eoH8us',
+    team: 'TBC'
+  },
+  {
+    id: 'contacts',
+    title: 'Key Contacts',
+    desc: 'Primary and secondary contacts across your teams for different query types.',
+    url: 'https://form.fillout.com/t/fkU293xL9sus',
+    team: 'TBC'
+  },
+  {
+    id: 'forecasting',
+    title: 'Parcel Forecasting & Manifesting',
+    desc: 'Volume forecasts, peak periods, and manifesting format details.',
+    url: 'https://form.fillout.com/t/n6NRoYH87rus',
+    team: 'TBC'
+  },
+  {
+    id: 'sites',
+    title: 'Shipper Sites',
+    desc: 'Details of all sites and depot locations HIVED will be collecting from.',
+    url: 'https://form.fillout.com/t/iYbYfciQaXus',
+    team: 'TBC'
+  }
+];
+
+function getParam(key) {
+  const params = new URLSearchParams(window.location.search);
+  return params.get(key) || '';
+}
+
+function getCompleted() {
+  try {
+    return JSON.parse(localStorage.getItem('hived_completed') || '[]');
+  } catch { return []; }
+}
+
+function markDone(id) {
+  const done = getCompleted();
+  if (!done.includes(id)) { done.push(id); localStorage.setItem('hived_completed', JSON.stringify(done)); }
+  render();
+}
+
+function render() {
+  const company = getParam('company');
+  const displayName = company || 'your company';
+  const completed = getCompleted();
+
+  document.getElementById('company-name-hero').textContent = displayName;
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.title = company ? `HIVED | ${company} Onboarding` : 'HIVED | Shipper Onboarding';
+
+  const dotsEl = document.getElementById('progress-dots');
+  dotsEl.innerHTML = '';
+  forms.forEach(f => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (completed.includes(f.id) ? ' done' : '');
+    dotsEl.appendChild(d);
+  });
+
+  document.getElementById('done-count').textContent = completed.length;
+
+  const grid = document.getElementById('forms-grid');
+  grid.innerHTML = '';
+
+  forms.forEach((f, i) => {
+    const isDone = completed.includes(f.id);
+    const formUrl = company
+      ? `${f.url}?company_name=${encodeURIComponent(company)}`
+      : f.url;
+
+    const card = document.createElement('div');
+    card.className = 'form-card' + (isDone ? ' done' : '');
+    card.innerHTML = `
+      <div class="card-number">FORM ${String(i + 1).padStart(2, '0')}</div>
+      <div class="card-title">${f.title}</div>
+      <span class="team-tag tba">Team TBC</span>
+      <div class="card-desc">${f.desc}</div>
+      <a href="${formUrl}" target="_blank" class="open-btn" data-id="${f.id}">
+        ${isDone ? 'Open again' : 'Open form'}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+    `;
+
+    card.querySelector('a').addEventListener('click', () => {
+      setTimeout(() => markDone(f.id), 1500);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
